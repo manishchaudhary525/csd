@@ -1,0 +1,117 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CSD ID Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @keyframes flip {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(180deg); }
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .loader {
+            border-top-color: #3498db;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center">
+        <img src="http://static.photos/government/200x200/1" class="animate-pulse h-24 w-24 mb-4" alt="Loading">
+        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12"></div>
+    </div>
+
+    <!-- Card Display (now shown directly after preloader) -->
+    <div id="cardDisplay" class="w-full max-w-md">
+        <div class="flip-card w-full h-96">
+            <div id="flipCardInner" class="flip-card-inner relative w-full h-full">
+                <!-- Grocery Card Front -->
+                <div id="groceryFront" class="flip-card-front bg-white rounded-lg shadow-xl overflow-hidden hidden">
+                    <img src="http://static.photos/idcard/86x54/1" alt="Grocery Card Front" class="w-full h-full object-cover">
+                </div>
+                <!-- Grocery Card Back -->
+                <div id="groceryBack" class="flip-card-back bg-white rounded-lg shadow-xl overflow-hidden hidden">
+                    <img src="http://static.photos/idcard/86x54/2" alt="Grocery Card Back" class="w-full h-full object-cover">
+                </div>
+                <!-- Liquor Card Front -->
+                <div id="liquorFront" class="flip-card-front bg-white rounded-lg shadow-xl overflow-hidden">
+                    <img src="http://static.photos/idcard/86x54/3" alt="Liquor Card Front" class="w-full h-full object-cover">
+                </div>
+                <!-- Liquor Card Back -->
+                <div id="liquorBack" class="flip-card-back bg-white rounded-lg shadow-xl overflow-hidden">
+                    <img src="http://static.photos/idcard/86x54/4" alt="Liquor Card Back" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+        <div class="mt-4 flex justify-between">
+            <button id="flipBtn" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Flip Card</button>
+            <button id="profileBtn" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">CSD Profile</button>
+        </div>
+        <div class="mt-6 bg-gray-100 p-4 rounded-lg">
+            <h3 class="font-bold mb-2">Disclaimer:</h3>
+            <ul class="list-disc pl-5 text-sm">
+                <li>This card is government property</li>
+                <li>Unauthorized use is prohibited</li>
+                <li>Must be presented at time of purchase</li>
+                <li>Valid only with photo ID</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="hidden fixed inset-0 bg-white bg-opacity-90 z-40 flex flex-col items-center justify-center">
+        <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+        <p class="text-gray-700">Loading your profile...</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Hide preloader after 2 seconds
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 2000);
+
+            // Flip card button
+            document.getElementById('flipBtn').addEventListener('click', function() {
+                const inner = document.getElementById('flipCardInner');
+                inner.style.transform = inner.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+            });
+
+            // Profile button - redirect after loading
+            document.getElementById('profileBtn').addEventListener('click', function() {
+                document.getElementById('loadingScreen').classList.remove('hidden');
+                
+                setTimeout(() => {
+                    window.location.href = 'https://pranay.manishchaudharymathura.in/p/canteen-card.html';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
